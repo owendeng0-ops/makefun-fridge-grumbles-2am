@@ -50,8 +50,11 @@ def check(line: str) -> str:
     assert "lemon half" in text, "the witness left"
     assert "underwear" in text, "the evidence was cleaned up"
     # Shorter wins exact ties on this bounty, so pin the length we
-    # settled on: padding the grumble would only cost places.
+    # settled on: padding the grumble would only cost places. The
+    # fridge has counted. The fridge always counts.
     assert len(text) == 116, f"line drifted to {len(text)} characters"
+    if text.count(".") != 2:
+        raise ValueError("two sentences: the order, then the witness")
     return text
 
 
